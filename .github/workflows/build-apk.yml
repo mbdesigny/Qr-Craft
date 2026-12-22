@@ -45,7 +45,8 @@ jobs:
         uses: android-actions/setup-android@v3
         with:
           # Modern cmdline-tools 16.0 (equivalent Google build ID: 12266719)
-          cmdline-tools-version: "16.0"
+          cmdline-tools-version: "12266719"
+          packages: "platform-tools"
 
       - name: Set up Gradle (with safe cache)
         uses: gradle/actions/setup-gradle@v4
