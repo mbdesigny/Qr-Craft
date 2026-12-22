@@ -78,11 +78,11 @@ fun HomeScreen(
     onRefreshTile: () -> Unit,
     onRequestPermission: () -> Unit,
     onToggleLockScreen: () -> Unit,
+    onOpenMiuiSetup: () -> Unit,
     onOpenHistory: () -> Unit,
     onCopyText: (String) -> Unit,
     modifier: Modifier = Modifier
 ) {
-    val context = LocalContext.current
     val primaryColor = MaterialTheme.colorScheme.primary
     val primaryContainer = MaterialTheme.colorScheme.primaryContainer
     val surfaceColor = MaterialTheme.colorScheme.surface
@@ -424,7 +424,7 @@ fun HomeScreen(
 
                         // Direct MIUI 14 / Lock Screen & Background Permissions shortcut (safe fallback)
                         OutlinedButton(
-                            onClick = { MiuiPermissionHelper.openLockScreenAndOtherPermissions(context) },
+                            onClick = onOpenMiuiSetup,
                             shape = RoundedCornerShape(14.dp),
                             modifier = Modifier
                                 .fillMaxWidth()

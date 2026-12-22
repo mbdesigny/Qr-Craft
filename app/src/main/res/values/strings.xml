@@ -135,4 +135,10 @@
     <string name="miui_app_details_desc">Manage camera permission and default app info</string>
     <string name="miui_settings_unavailable">Could not open system settings on this device</string>
     <string name="home_miui_setup_button">Lock Screen &amp; MIUI Permissions</string>
+    <string name="miui_screen_title">MIUI &amp; Lock Screen Setup</string>
+    <string name="miui_screen_subtitle">Keep the Quick Settings Tile pinned and launch smoothly over the lock screen on Android 12 &amp; MIUI 14.</string>
+    <string name="miui_device_standard_hint">Standard Android device detected: shortcuts automatically fall back to system App Details settings.</string>
+    <string name="miui_step_camera">1. Camera Permission</string>
+    <string name="miui_step_lock_mode">2. Allow Lock Screen Scanning</string>
+    <string name="miui_back">Back</string>
 </resources>

@@ -67,6 +67,7 @@ import com.example.data.ThemeMode
 import com.example.ui.HistoryScreen
 import com.example.ui.HomeScreen
 import com.example.ui.MainViewModel
+import com.example.ui.MiuiPermissionsScreen
 import com.example.ui.SettingsScreen
 import com.example.ui.theme.QuickScanTheme
 import com.example.util.LocaleHelper
@@ -125,6 +126,7 @@ class MainActivity : ComponentActivity() {
             val activeFilter by viewModel.activeFilter.collectAsStateWithLifecycle()
 
             var currentTab by rememberSaveable { mutableStateOf(AppTab.HOME) }
+            var showMiuiScreen by rememberSaveable { mutableStateOf(false) }
 
             val layoutDirection = when (settings.language) {
                 AppLanguage.ARABIC -> LayoutDirection.Rtl
@@ -132,7 +134,7 @@ class MainActivity : ComponentActivity() {
                 AppLanguage.SYSTEM -> LocalLayoutDirection.current
             }
 
-            if (currentTab != AppTab.HOME) {
+            if (currentTab != AppTab.HOME && !showMiuiScreen) {
                 BackHandler { currentTab = AppTab.HOME }
             }
 
@@ -166,8 +168,11 @@ class MainActivity : ComponentActivity() {
                                         AppTab.entries.forEach { tab ->
                                             val selected = currentTab == tab
                                             NavigationBarItem(
-                                                selected = selected,
-                                                onClick = { currentTab = tab },
+                                                selected = selected && !showMiuiScreen,
+                                                onClick = {
+                                                    showMiuiScreen = false
+                                                    currentTab = tab
+                                                },
                                                 icon = {
                                                     Icon(
                                                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
@@ -207,8 +212,11 @@ class MainActivity : ComponentActivity() {
                                         AppTab.entries.forEach { tab ->
                                             val selected = currentTab == tab
                                             NavigationRailItem(
-                                                selected = selected,
-                                                onClick = { currentTab = tab },
+                                                selected = selected && !showMiuiScreen,
+                                                onClick = {
+                                                    showMiuiScreen = false
+                                                    currentTab = tab
+                                                },
                                                 icon = {
                                                     Icon(
                                                         imageVector = if (selected) tab.selectedIcon else tab.unselectedIcon,
@@ -224,7 +232,20 @@ class MainActivity : ComponentActivity() {
                                 }
 
                                 Box(modifier = Modifier.weight(1f)) {
-                                    Crossfade(targetState = currentTab, label = "tab_crossfade") { tab ->
+                                    if (showMiuiScreen) {
+                                        MiuiPermissionsScreen(
+                                            hasCameraPermission = hasCameraPermission,
+                                            allowLockScreenScan = settings.allowLockScreenScan,
+                                            onRequestCameraPermission = {
+                                                cameraPermissionLauncher.launch(Manifest.permission.CAMERA)
+                                            },
+                                            onAllowLockScreenChange = { enabled ->
+                                                viewModel.setAllowLockScreenScan(enabled)
+                                                ScanQuickTileService.requestTileUpdate(this@MainActivity)
+                                            },
+                                            onBack = { showMiuiScreen = false }
+                                        )
+                                    } else Crossfade(targetState = currentTab, label = "tab_crossfade") { tab ->
                                         when (tab) {
                                             AppTab.HOME -> HomeScreen(
                                                 settings = settings,
@@ -248,6 +269,7 @@ class MainActivity : ComponentActivity() {
                                                     viewModel.setAllowLockScreenScan(!settings.allowLockScreenScan)
                                                     ScanQuickTileService.requestTileUpdate(this@MainActivity)
                                                 },
+                                                onOpenMiuiSetup = { showMiuiScreen = true },
                                                 onOpenHistory = { currentTab = AppTab.HISTORY },
                                                 onCopyText = { text ->
                                                     ScanActionHelper.copyToClipboard(this@MainActivity, text)

@@ -135,4 +135,10 @@
     <string name="miui_app_details_desc">إدارة صلاحية الكاميرا ومعلومات التطبيق الأساسية</string>
     <string name="miui_settings_unavailable">تعذّر فتح إعدادات النظام على هذا الجهاز</string>
     <string name="home_miui_setup_button">أذونات شاشة القفل و MIUI</string>
+    <string name="miui_screen_title">إعداد MIUI وشاشة القفل</string>
+    <string name="miui_screen_subtitle">إبقاء اختصار الإعدادات السريعة ثابتاً وضمان فتح الماسح بسلاسة فوق شاشة القفل في Android 12 و MIUI 14.</string>
+    <string name="miui_device_standard_hint">تم اكتشاف نظام Android قياسي: تفتح الأزرار تلقائياً صفحات تفاصيل التطبيق في النظام.</string>
+    <string name="miui_step_camera">١. صلاحية الكاميرا</string>
+    <string name="miui_step_lock_mode">٢. السماح بالمسح فوق شاشة القفل</string>
+    <string name="miui_back">رجوع</string>
 </resources>
