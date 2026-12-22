@@ -41,8 +41,11 @@ jobs:
           distribution: temurin
           java-version: "17"
 
-      - name: Set up Android SDK (reuse preinstalled cmdline-tools)
+      - name: Set up Android SDK (no deprecated tools package)
         uses: android-actions/setup-android@v3
+        with:
+          # Modern cmdline-tools 16.0 (equivalent Google build ID: 12266719)
+          cmdline-tools-version: "16.0"
 
       - name: Set up Gradle (with safe cache)
         uses: gradle/actions/setup-gradle@v4
